@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physics-Informed Thermal Convection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="viewport-wrap">
+      <canvas id="simCanvas" aria-label="Thermal convection simulation"></canvas>
+      <div class="overlay">
+        <h1>Buoyant Smoke Convection</h1>
+        <p>
+          Real-time 2D Navier-Stokes model with semi-Lagrangian advection, pressure projection,
+          buoyancy, and vorticity confinement.
+        </p>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h2>Model Controls</h2>
+      <div class="control-grid">
+        <label for="resolution">Grid Resolution</label>
+        <select id="resolution">
+          <option value="96">96</option>
+          <option value="128">128</option>
+          <option value="160" selected>160</option>
+          <option value="192">192</option>
+          <option value="224">224</option>
+        </select>
+
+        <label for="timeStep">Time Step</label>
+        <input id="timeStep" type="range" min="0.01" max="0.08" step="0.005" value="0.03" />
+        <output id="timeStepVal">0.03</output>
+
+        <label for="viscosity">Viscosity</label>
+        <input id="viscosity" type="range" min="0" max="0.0015" step="0.00005" value="0.0003" />
+        <output id="viscosityVal">0.00030</output>
+
+        <label for="diffusion">Smoke Diffusion</label>
+        <input id="diffusion" type="range" min="0" max="0.0015" step="0.00005" value="0.0002" />
+        <output id="diffusionVal">0.00020</output>
+
+        <label for="buoyancy">Buoyancy</label>
+        <input id="buoyancy" type="range" min="0" max="6" step="0.1" value="2.2" />
+        <output id="buoyancyVal">2.2</output>
+
+        <label for="vorticity">Vorticity Confinement</label>
+        <input id="vorticity" type="range" min="0" max="90" step="1" value="38" />
+        <output id="vorticityVal">38</output>
+
+        <label for="smokeDecay">Smoke Decay</label>
+        <input id="smokeDecay" type="range" min="0" max="1.4" step="0.05" value="0.35" />
+        <output id="smokeDecayVal">0.35</output>
+
+        <label for="tempDecay">Temperature Decay</label>
+        <input id="tempDecay" type="range" min="0" max="2.5" step="0.05" value="0.8" />
+        <output id="tempDecayVal">0.80</output>
+
+        <label for="emission">Emitter Strength</label>
+        <input id="emission" type="range" min="10" max="220" step="5" value="120" />
+        <output id="emissionVal">120</output>
+
+        <label for="wind">Lateral Wind</label>
+        <input id="wind" type="range" min="-1.6" max="1.6" step="0.05" value="0.15" />
+        <output id="windVal">0.15</output>
+
+        <label for="iterations">Solver Iterations</label>
+        <input id="iterations" type="range" min="10" max="80" step="2" value="34" />
+        <output id="iterationsVal">34</output>
+      </div>
+
+      <div class="button-row">
+        <button id="toggle">Pause</button>
+        <button id="reset">Reset</button>
+        <button id="ignite">Ignite Burst</button>
+      </div>
+
+      <p class="hint">
+        Drag on the fluid to inject momentum, heat, and smoke.
+      </p>
+    </aside>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
