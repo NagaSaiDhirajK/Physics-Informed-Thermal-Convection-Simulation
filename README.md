@@ -50,3 +50,8 @@ Then open `http://localhost:8000`.
 - `index.html`: UI shell and controls
 - `styles.css`: layout and visual design
 - `app.js`: fluid solver, emitters, interaction, and rendering
+
+## Attribution
+Initial simulation implementation was created with AI assistance from OpenAI Codex (GPT-5) on February 15, 2026.
+Human direction, review, and final approval by NSDK.
+
